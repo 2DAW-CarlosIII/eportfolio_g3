@@ -28,3 +28,4 @@ require __DIR__.'/ciclos-formativos.php';
 Route::get('/prueba-mensaje', function(){
     return redirect()->route('evidencias.index')->with('mensaje', 'Esto es un mensaje de prueba');
 });
+Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
