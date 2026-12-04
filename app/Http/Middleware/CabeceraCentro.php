@@ -8,17 +8,15 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CabeceraCentro
 {
-/**
-* Handle an incoming request.
-*
-* @param \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response) $next
-*/
-public function handle(Request $request, Closure $next): Response
-{
-$response = $next($request);
-
-$response->headers->set('X-Centro', config('eportfolio.centro'));
-
-return $response;
-}
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = $next($request);
+        $response->headers->set('X-Centro', config('eportfolio.centro'));
+        return $response;
+    }
 }

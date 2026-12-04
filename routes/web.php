@@ -1,27 +1,12 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PerfilController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class);
-
-Route::get('/perfil/{id?}', PerfilController::class)->name('perfil')->whereNumber('id');
-
-Route::get('/acerca', function (){
-    return [
-      'aplicacion' => config('app.name'),
-       'centro' => config('eportfolio.centro')];
-})->name('acerca');
-
-Route::get('/pruebas', function () {
-   return view('pruebas');
-});
-
-Route::get('/prueba-mensaje', function(){
-    return redirect()->route('evidencias.index')->with('mensaje', 'Esto es un mensaje de prueba');
-});
 
 
 Route::get('/dashboard', function () {
@@ -34,9 +19,26 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/perfil/{id?}', PerfilController::class)->name('perfil')->whereNumber('id');
+
+Route::get('/acerca', function () {
+    return [
+        'aplicacion' => config('app.name'),
+        'centro' => config('eportfolio.centro')
+    ];
+})->name('acerca');
+
+Route::get('/pruebas', function () {
+   return view('pruebas');
+});
+
+
+Route::get('/prueba-mensaje', function () {
+    return redirect()->route('evidencias.index')->with('mensaje', 'Esto es un mensaje de prueba');
+});
+
+require __DIR__ . '/auth.php';
 require __DIR__ . '/modulos-formativos.php';
 require __DIR__ . '/evidencias.php';
-require __DIR__.'/familias-profesionales.php';
-require __DIR__.'/ciclos-formativos.php';
-require __DIR__.'/auth.php';
-
+require __DIR__ . '/familias-profesionales.php';
+require __DIR__ . '/ciclos-formativos.php';

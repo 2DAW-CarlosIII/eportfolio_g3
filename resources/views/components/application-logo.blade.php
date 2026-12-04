@@ -1,3 +1,1 @@
-<span {{ $attributes->merge(['class' => 'font-bold text-xl text-gray-800 leading-tight'])}}> ePortfolio </span>
-    
-    
+<i class="bi bi-send-fill text-xl text-[#cff245]"></i> <span>ePortfolio</span>
