@@ -3,7 +3,9 @@
     <div class="flex w-full flex-col">
         <div class="mb-6 flex items-center justify-between">
             <h1 class="mb-6 text-3xl font-bold">Ciclos formativos</h1>
-            <a href="{{ route('ciclos-formativos.create') }}" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">Añadir ciclo formativo</a>
+            @auth
+                <a href="{{ route('ciclos-formativos.create') }}" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">Añadir ciclo formativo</a>
+            @endauth
         </div>
         <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
            @foreach ($ciclos as $id => $ciclo)

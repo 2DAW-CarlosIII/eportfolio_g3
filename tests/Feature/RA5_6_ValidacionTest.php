@@ -4,7 +4,10 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Group;
 use ReflectionMethod;
 use Tests\TestCase;
@@ -23,15 +26,19 @@ use Tests\TestCase;
  */
 class RA5_6_ValidacionTest extends TestCase
 {
+    // Desde 6.2, los datos están en la base de datos: cada test la crea (RefreshDatabase) y la rellena con los seeders.
+    use RefreshDatabase;
+
     private const CONTROLADORES = 'App\\Http\\Controllers\\';
 
     private const REQUESTS = 'App\\Http\\Requests\\';
 
     // Datos válidos de cada tabla. Durante los tests, Laravel no exige el token CSRF.
 
+    // El estudiante y la tarea existen en la base de datos desde 6.2: desde 6.4, se comprueba.
     private const EVIDENCIA = [
-        'estudiante_id' => 5,
-        'tarea_id' => 4,
+        'estudiante_id' => 1,
+        'tarea_id' => 1,
         'url' => 'https://example.com/evidencias/9',
         'descripcion' => 'Formularios con validación',
         'estado_validacion' => 'pendiente',
@@ -64,10 +71,37 @@ class RA5_6_ValidacionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->seed();
         // Desde 5.7, el alta y la edición exigen sesión: los tests entran como un usuario identificado.
         $this->actingAs(new User(['name' => 'Ana López', 'email' => 'ana.lopez@eportfolio.test']));
         // Las vistas usan @vite: el test no necesita los estilos compilados.
         $this->withoutVite();
+    }
+
+    /** El controlador de cada recurso y la propiedad con su array, hasta que lee de la base de datos (6.2). */
+    private const ARRAYS = [
+        'evidencias' => ['EvidenciaController', 'evidencias'],
+        'familias-profesionales' => ['FamiliaProfesionalController', 'familiasProfesionales'],
+        'ciclos-formativos' => ['CicloFormativoController', 'ciclosFormativos'],
+        'modulos-formativos' => ['ModuloFormativoController', 'modulosFormativos'],
+    ];
+
+    /**
+     * El id del elemento que ocupa esa posición en los datos del recurso. Mientras su controlador tenga
+     * el array (Bloque 5), es la propia posición, desde 0. Desde 6.2, el controlador lee de la base de
+     * datos, y es su id: los seeders insertan los datos en ese mismo orden.
+     */
+    private function idEn(string $recurso, int $posicion): int
+    {
+        [$controlador, $propiedad] = self::ARRAYS[$recurso];
+        $tabla = str_replace('-', '_', $recurso);
+
+        if (property_exists('App\\Http\\Controllers\\' . $controlador, $propiedad) || ! Schema::hasTable($tabla)) {
+            return $posicion;
+        }
+        $primero = DB::table($tabla)->min('id');
+
+        return $primero === null ? $posicion : (int) $primero + $posicion;
     }
 
     /** Las rutas store (POST) y update (PUT) están en el grupo del recurso y apuntan a su controlador. */
@@ -122,9 +156,10 @@ class RA5_6_ValidacionTest extends TestCase
         $this->assertStringContainsString(route("{$recurso}.create"), $listado, "El listado debe enlazar con el formulario de alta: route('{$recurso}.create').");
     }
 
-    /** El formulario de edición se envía a update por PUT y muestra los valores actuales. */
-    private function comprobarFormularioDeEdicion(string $recurso, int $id, array $valores): void
+    /** El formulario de edición del elemento de esa posición se envía a update por PUT y muestra los valores actuales. */
+    private function comprobarFormularioDeEdicion(string $recurso, int $posicion, array $valores): void
     {
+        $id = $this->idEn($recurso, $posicion);
         $html = (string) $this->get("/{$recurso}/edit/{$id}")->assertOk()->getContent();
 
         $this->assertStringContainsString('action="' . route("{$recurso}.update", $id) . '"', $html, "El formulario de edición debe enviarse a route('{$recurso}.update', \$id).");
@@ -143,9 +178,11 @@ class RA5_6_ValidacionTest extends TestCase
             ->assertRedirect(route("{$recurso}.index"))
             ->assertSessionHas('mensaje', $mensaje);
 
-        // Siguiendo la redirección, el mensaje aparece en el listado.
+        // Siguiendo la redirección, el mensaje aparece en el listado. Con otro código: desde 6.4, el
+        // primer alta se guarda, y el código no se puede repetir.
+        $otra = isset($datos['codigo']) ? [...$datos, 'codigo' => $datos['codigo'] . '2'] : $datos;
         $this->followingRedirects()
-            ->post("/{$recurso}", $datos)
+            ->post("/{$recurso}", $otra)
             ->assertOk()
             ->assertSeeText($mensaje);
     }
@@ -160,24 +197,30 @@ class RA5_6_ValidacionTest extends TestCase
             ->assertSessionHasInput($conservado, $datos[$conservado]);
     }
 
-    /** Los campos obligatorios tienen su mensaje en español, y uno de ellos es exactamente el pedido. */
-    private function comprobarMensajes(string $recurso, array $obligatorios, array $datos, string $campo, string $mensaje): void
+    /** Uno de los mensajes es exactamente el pedido, y los campos obligatorios tienen su mensaje propio en messages(). */
+    private function comprobarMensajes(string $recurso, string $request, array $obligatorios, array $datos, string $campo, string $mensaje): void
     {
-        $this->from("/{$recurso}/create")->post("/{$recurso}", $datos);
-        $this->assertSame($mensaje, session('errors')?->first($campo), "El mensaje de error de {$campo} debe ser exactamente «{$mensaje}».");
+        // Los errores se leen con las aserciones de la respuesta, no con session('errors').
+        $this->from("/{$recurso}/create")
+            ->post("/{$recurso}", $datos)
+            ->assertSessionHasErrors([$campo => $mensaje]);
 
-        $this->from("/{$recurso}/create")->post("/{$recurso}", []);
+        $this->from("/{$recurso}/create")
+            ->post("/{$recurso}", [])
+            ->assertSessionHasErrors($obligatorios);
+
+        $clase = self::REQUESTS . $request;
+        $this->assertTrue(class_exists($clase), "Falta el Form Request {$request}: php artisan make:request {$request}.");
+        $mensajes = (new $clase())->messages();
         foreach ($obligatorios as $obligatorio) {
-            $texto = (string) session('errors')?->first($obligatorio);
-
-            $this->assertNotSame('', $texto, "El campo {$obligatorio} debe ser obligatorio (required).");
-            $this->assertStringNotContainsString('field is required', $texto, "Escribe en messages() el mensaje de {$obligatorio}.required en español, no «{$texto}».");
+            $this->assertArrayHasKey("{$obligatorio}.required", $mensajes, "Escribe en messages() de {$request} el mensaje de {$obligatorio}.required, en español.");
         }
     }
 
-    /** Una edición válida redirige al detalle con su mensaje; una no válida vuelve al formulario; un id inexistente da 404. */
-    private function comprobarEdicion(string $recurso, int $id, array $datos, string $mensaje, int $inexistente): void
+    /** Una edición válida del elemento de esa posición redirige al detalle con su mensaje; una no válida vuelve al formulario; un id inexistente da 404. */
+    private function comprobarEdicion(string $recurso, int $posicion, array $datos, string $mensaje, int $inexistente): void
     {
+        $id = $this->idEn($recurso, $posicion);
         $this->put("/{$recurso}/edit/{$id}", $datos)
             ->assertSessionHasNoErrors()
             ->assertRedirect(route("{$recurso}.show", $id))
@@ -258,6 +301,7 @@ class RA5_6_ValidacionTest extends TestCase
     {
         $this->comprobarMensajes(
             'evidencias',
+            'EvidenciaRequest',
             array_keys(self::EVIDENCIA),
             ['url' => 'no es una url'] + self::EVIDENCIA,
             'url',
@@ -268,7 +312,7 @@ class RA5_6_ValidacionTest extends TestCase
     #[Group('evidencias')]
     public function test_evidencias_edicion(): void
     {
-        $this->comprobarEdicion('evidencias', 3, self::EVIDENCIA, 'Evidencia «Formularios con validación» actualizada.', 8);
+        $this->comprobarEdicion('evidencias', 3, self::EVIDENCIA, 'Evidencia «Formularios con validación» actualizada.', 9999);
     }
 
     // Sub-issue 2: familias profesionales.
@@ -319,6 +363,7 @@ class RA5_6_ValidacionTest extends TestCase
     {
         $this->comprobarMensajes(
             'familias-profesionales',
+            'FamiliaProfesionalRequest',
             ['codigo', 'nombre'],
             ['codigo' => ''] + self::FAMILIA,
             'codigo',
@@ -329,8 +374,8 @@ class RA5_6_ValidacionTest extends TestCase
     #[Group('familias-profesionales')]
     public function test_familias_profesionales_edicion(): void
     {
-        // Las 26 familias tienen los id del 0 al 25.
-        $this->comprobarEdicion('familias-profesionales', 10, self::FAMILIA, 'Familia profesional «DEPORTES Y OCIO» actualizada.', 26);
+        // Las 26 familias tienen los id del 0 al 25 en el array, y del 1 al 26 en la base de datos.
+        $this->comprobarEdicion('familias-profesionales', 10, self::FAMILIA, 'Familia profesional «DEPORTES Y OCIO» actualizada.', 9999);
     }
 
     // Sub-issue 3: ciclos formativos.
@@ -387,6 +432,7 @@ class RA5_6_ValidacionTest extends TestCase
     {
         $this->comprobarMensajes(
             'ciclos-formativos',
+            'CicloFormativoRequest',
             ['codigo_familia', 'grado', 'codigo', 'nombre'],
             ['grado' => 'master'] + self::CICLO,
             'grado',
@@ -468,6 +514,7 @@ class RA5_6_ValidacionTest extends TestCase
     {
         $this->comprobarMensajes(
             'modulos-formativos',
+            'ModuloFormativoRequest',
             ['codigo_ciclo', 'nombre', 'codigo', 'horas_totales'],
             ['horas_totales' => 'muchas'] + self::MODULO,
             'horas_totales',
