@@ -5,10 +5,14 @@
 'titulo2' => 'pagina3',
 'titulo3' => 'pagina4',
 ])
+
 <header class="px-8 py-4 bg-[#0d0e11] border-b border-gray-800">
-    <div class="flex items-center text-white justify-between mx-auto w-full max-w-7xl">
+    <div class="flex items-center justify-between w-full mx-auto text-white max-w-7xl">
+        
+   
         <a href="/" class="flex items-center gap-2">
-            <i class="bi bi-send-fill text-xl text-[#cff245]"></i> <span>ePortfolio</span>
+            <i class="bi bi-send-fill text-xl text-[#cff245]"></i>
+            <span>ePortfolio</span>
         </a>
 
         <x-navbar />

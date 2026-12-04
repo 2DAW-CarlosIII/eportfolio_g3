@@ -28,7 +28,7 @@ Route::get('/acerca', function () {
 })->name('acerca');
 
 Route::get('/pruebas', function () {
-    return view('pruebas');
+   return view('pruebas');
 });
 
 
