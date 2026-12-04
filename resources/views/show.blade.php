@@ -16,13 +16,14 @@
 </div>
 
 <div class="flex gap-4 pt-2">
+@auth
 <a href="{{ route('evidencias.edit', $id) }}" class="px-4 py-2 bg-[#cff245] text-black rounded-lg text-sm font-medium">
 Editar evidencia
 </a>
+@endauth
 <a href="{{ route('evidencias.index') }}" class="px-4 py-2 border border-gray-300 bg-white rounded-lg text-sm">
 Volver al listado
 </a>
-</div>
 </div>
 </x-layout>
 
