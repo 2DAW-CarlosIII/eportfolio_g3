@@ -41,9 +41,11 @@
                             Volver al listado
                         </a>
                         {{--https://laravel.com/framework/docs/13.x/routing#required-parameters--}}
+                        @auth
                         <a href="{{ route('ciclos-formativos.edit', ['id' => $id]) }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">
                             Editar
                         </a>
+                        @endauth
                     </div>                    
                 </div>
             </li>
