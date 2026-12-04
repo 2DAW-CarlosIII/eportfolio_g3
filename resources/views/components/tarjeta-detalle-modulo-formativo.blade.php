@@ -15,8 +15,10 @@
             Volver al listado
         </a>
 
-        <a href="{{ route('modulos-formativos.edit', ['id' => $id]) }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">
-            Editar
-        </a>
+        @auth
+            <a href="{{ route('modulos-formativos.edit', ['id' => $id]) }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">
+                Editar
+            </a>
+        @endauth
     </div>
 </div>
