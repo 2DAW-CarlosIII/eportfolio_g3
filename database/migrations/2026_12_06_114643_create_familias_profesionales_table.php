@@ -9,13 +9,16 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('familias_profesionales', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+  public function up(): void
+{
+    Schema::create('familias_profesionales', function (Blueprint $table) {
+        $table->id();
+        $table->string('nombre');
+        $table->string('codigo')->unique();
+        $table->text('descripcion')->nullable();
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.
