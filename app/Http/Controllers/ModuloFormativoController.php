@@ -10,7 +10,7 @@ use App\Models\CicloFormativo;
 
 class ModuloFormativoController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         $modulo = ModuloFormativo::all();
         if ($request->has('curso')) {
@@ -19,7 +19,7 @@ class ModuloFormativoController extends Controller
             $cantidadModulos = $modulo->count();
         }
         
-        return view('modulos-formativos.index', ['modulosFormativos' => $modulo, 'Cantidad' => $cantidadModulos ?? $modulo->count()]);
+        return view('modulos-formativos.index', ['modulosFormativos' => $modulo, 'cantidad' => $cantidadModulos ?? $modulo->count()]);
     }
 
     public function show(int $id): View

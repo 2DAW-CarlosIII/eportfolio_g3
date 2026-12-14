@@ -19,7 +19,7 @@ class ModuloFormativoSeeder extends Seeder
         }
     }
 
-    public static $modulos_formativos = array(
+    private static $modulos_formativos = array(
         // ==========================================
         // TÉCNICO SUPERIOR EN DESARROLLO DE APLICACIONES WEB (DAPW3)
         // ==========================================
