@@ -13,8 +13,8 @@ class ModuloFormativoController extends Controller
     public function index(Request $request): View
     {
         $modulo = ModuloFormativo::all();
-        if ($request->has('curso_escolar')) {
-            $curso = $request->input('curso_escolar');
+        if ($request->has('curso')) {
+            $curso = $request->input('curso');
             $modulo = ModuloFormativo::where('curso_escolar', $curso)->get();
             $cantidadModulos = $modulo->count();
         }
