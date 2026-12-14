@@ -13,8 +13,13 @@ class ModuloFormativoController extends Controller
     public function index(): View
     {
         $modulo = ModuloFormativo::all();
-
-        return view('modulos-formativos.index', ['modulosFormativos' => $modulo]);
+        if ($request->has('curso')) {
+            $curso = $request->input('curso');
+            $modulo = ModuloFormativo::where('curso', $curso)->get();
+            $cantidadModulos = $modulo->count();
+        }
+        
+        return view('modulos-formativos.index', ['modulosFormativos' => $modulo, 'Cantidad' => $cantidadModulos ?? $modulo->count()]);
     }
 
     public function show(int $id): View
@@ -45,19 +50,23 @@ class ModuloFormativoController extends Controller
 
     public function edit(int $id): View
     {
-        abort_unless(isset($this->modulosFormativos[$id]), 404);
+        // abort_unless(isset($this->modulosFormativos[$id]), 404);
+        $modulo = ModuloFormativo::findOrFail($id);
+        $ciclo = CicloFormativo::find($modulo->codigo_ciclo);
 
         return view('modulos-formativos.edit', [
-            'moduloFormativo' => $this->modulosFormativos[$id],
-            'id' => $id,
+            'moduloFormativo' => $modulo,
+            'id' => $modulo->id,
+            'ciclo' => $ciclo
         ]);
     }
 
     public function update(ModuloFormativoRequest $request, int $id)
     {
-        abort_unless(isset($this->modulosFormativos[$id]), 404);
-        $datos = $request->validated();
+        // abort_unless(isset($this->modulosFormativos[$id]), 404);
+        $modulo = ModuloFormativo::findOrFail($id);
+        $modulo->nombre = $request->input('nombre')->validated();
         
-        return redirect()->route('modulos-formativos.show', ['id' => $id])->with('mensaje', "Módulo formativo «{$datos['nombre']}» actualizado.");
+        return redirect()->route('modulos-formativos.show', ['id' => $id])->with('mensaje', "Módulo formativo «{$modulo['nombre']}» actualizado.");
     }
 }

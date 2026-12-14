@@ -7,7 +7,7 @@
         @method('PUT')
         // campo de codigo de ciclo
         <label for="codigo_ciclo" class="block font-semibold"></label>
-        <input type="text" name="codigo_ciclo" id="nomcodigo_ciclobre" value="{{ old('codigo_ciclo', $moduloFormativo['codigo_ciclo']) }}"
+        <input type="text" name="codigo_ciclo" id="nomcodigo_ciclobre" value="{{ old('codigo_ciclo', $ciclo['codigo']) }}"
             @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo')])>
         @error('codigo_ciclo')
             <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
