@@ -290,7 +290,7 @@ class RA6_2_DatosTest extends TestCase
         $soloPrimero = DB::table('modulos_formativos')->where('curso_escolar', 'PRIMERO')->pluck('nombre')
             ->first(fn ($nombre) => $segundo->every(fn ($otro) => ! str_contains($otro, $nombre)));
 
-        $this->get('/modulos-formativos?curso=SEGUNDO')
+        $this->get('/modulos-formativos?curso_escolar=SEGUNDO')
             ->assertOk()
             ->assertSeeText($segundo->first())
             ->assertDontSeeText($soloPrimero);
@@ -301,6 +301,6 @@ class RA6_2_DatosTest extends TestCase
     {
         $horas = DB::table('modulos_formativos')->where('curso_escolar', 'SEGUNDO')->sum('horas_totales');
 
-        $this->get('/modulos-formativos?curso=SEGUNDO')->assertOk()->assertSeeText((string) $horas);
+        $this->get('/modulos-formativos?curso_escolar=SEGUNDO')->assertOk()->assertSeeText((string) $horas);
     }
 }
