@@ -1,14 +1,14 @@
-<x-layout :id="$id">
-    <h1>Modificar módulo formativo {{ $id }}</h1>
+<x-layout>
+    <h1>Modificar módulo formativo {{ $moduloFormativo->id }}</h1>
     <p>{{ $moduloFormativo['nombre'] }}</p>
 
-    <form action="{{ route('modulos-formativos.update', $id) }}" method="POST">
+    <form action="{{ route('modulos-formativos.update', $moduloFormativo->id) }}" method="POST">
         @csrf
         @method('PUT')
         // campo de codigo de ciclo
         <label for="codigo_ciclo" class="block font-semibold"></label>
-        <input type="text" name="codigo_ciclo" id="nomcodigo_ciclobre" value="{{ old('codigo_ciclo', $moduloFormativo['codigo_ciclo']) }}"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo')])>
+        <input type="text" name="codigo_ciclo" id="nomcodigo_ciclobre" value="{{ old('ciclo_formativo_id', $moduloFormativo['ciclo_formativo_id']) }}"
+            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('ciclo_formativo_id')])>
         @error('codigo_ciclo')
             <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
         @enderror

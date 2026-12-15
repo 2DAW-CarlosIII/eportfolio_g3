@@ -1,8 +1,16 @@
 <x-layout titulo="Módulos formativos">
+    <div class="flex items-center justify-end gap-2">
+        <p class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">{{ $cantidad ?? 0 }}</p>
+        <p class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">{{ $horas }}</p>
+    </div>
+    
     @auth
-        <a href="{{ route('modulos-formativos.create') }}">
-            <button >Añadir módulo formativo</button>
-        </a>
+        <div class="flex items-center justify-end gap-2">
+            <p class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">{{ $cantidad ?? 0 }}</p>
+            <p class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">{{ $horas }}</p>
+            <a href="{{ route('modulos-formativos.create') }}" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">Añadir ciclo formativo</a>
+        </div>
+        
     @endauth
     
     <ul class="grid gap-3 sm:grid-cols-2">
