@@ -27,7 +27,7 @@ class ModuloFormativoRequest extends FormRequest
             'nombre' => ['required', 'string', 'max:255'],
             'codigo' => ['required', 'string', 'max:50', 'regex:/^[A-Z0-9_-]+$/i'],
             'horas_totales' => ['required', 'integer', 'min:1', 'max:2000'],
-            'curso_escolar' => ['nullable', 'in:PRIMERO,SEGUNDO'],
+            'curso' => ['nullable', 'in:PRIMERO,SEGUNDO'],
             'centro' => ['nullable', 'string', 'max:255'],
             'descripcion' => ['nullable', 'string']
         ];

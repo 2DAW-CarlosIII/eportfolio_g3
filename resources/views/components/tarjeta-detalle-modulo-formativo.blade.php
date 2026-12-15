@@ -5,7 +5,7 @@
         <a href="{{ route('modulos-formativos.show', $id) }}"> {{ $moduloFormativo['nombre'] }}</a>
     </h2>
     <p><strong>Código</strong> {{ $moduloFormativo['codigo'] }}</p>
-    <p><strong>Código Ciclo Formativo</strong> {{ $moduloFormativo['ciclo_formativo_id'] }}</p>
+    <p><strong>Código Ciclo Formativo</strong> {{ $moduloFormativo['codigo_ciclo'] }}</p>
     <p><strong>Horas Totales</strong> {{ $moduloFormativo['horas_totales'] }}</p>
     <p><strong>Curso Escolar</strong> {{ $moduloFormativo['curso_escolar'] }}</p>
     <p><strong>Centro</strong> {{ $moduloFormativo['centro'] }}</p>
