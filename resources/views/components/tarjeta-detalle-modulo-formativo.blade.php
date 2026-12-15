@@ -16,7 +16,7 @@
         </a>
 
         @auth
-            <a href="{{ route('modulos-formativos.edit', ['id' => $id]) }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">
+            <a href="{{ route('modulos-formativos.edit', $moduloFormativo->id) }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">
                 Editar
             </a>
         @endauth
