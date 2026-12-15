@@ -14,8 +14,8 @@
     @endauth
     
     <ul class="grid gap-3 sm:grid-cols-2">
-    @forelse ($modulosFormativos as $id => $moduloFormativo)
-        <x-tarjeta-lista-modulo-formativo :moduloFormativo="$moduloFormativo" :id="$id" />
+    @forelse ($modulosFormativos as $moduloFormativo)
+        <x-tarjeta-lista-modulo-formativo :moduloFormativo="$moduloFormativo" />
     @empty
         <li>Todavía no hay Módulos formativos.</li>
     @endforelse
