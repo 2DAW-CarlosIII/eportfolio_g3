@@ -13,8 +13,8 @@ class PerfilController extends Controller
             $usuario = User::with('modulosMatriculados')->findOrFail($id);
         } else {
             $authUser = Auth::user();
-            $usuario = $authUser
-                ? User::with('modulosMatriculados')->findOrFail($authUser->id)
+            $usuario = ($authUser && $authUser->id)
+                ? User::with('modulosMatriculados')->find($authUser->id)
                 : null;
         }
 
