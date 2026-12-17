@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class PerfilController extends Controller
 {
-    public function show(?int $id = null)
+    public function __invoke(?int $id = null)
     {
         if ($id !== null) {
             $usuario = User::with('modulosMatriculados')->findOrFail($id);
