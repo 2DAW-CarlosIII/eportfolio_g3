@@ -1,15 +1,26 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Contracts\View\View;
 
-
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class PerfilController extends Controller
 {
-     /* el ? indica que es opcional */
-    public function __invoke(?int $id = null): View
+    public function show(?int $id = null)
     {
-        return view('perfil', ['id' => $id]);
+        if ($id !== null) {
+            $usuario = User::with('modulosMatriculados')->findOrFail($id);
+        } else {
+            $authUser = Auth::user();
+            $usuario = $authUser
+                ? User::with('modulosMatriculados')->findOrFail($authUser->id)
+                : null;
+        }
+
+        return view('perfil', [
+            'id' => $id,
+            'usuario' => $usuario,
+        ]);
     }
 }
