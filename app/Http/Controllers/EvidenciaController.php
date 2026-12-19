@@ -14,7 +14,7 @@ class EvidenciaController extends Controller
 
 public function index(Request $request): View
 {
-    $evidencias = Evidencia::query()
+    $evidencias = Evidencia::with('estudiante')
         ->when($request->filled('estado'), fn ($q) =>
             $q->where('estado_validacion', $request->query('estado')))
         ->get()
@@ -64,6 +64,4 @@ $datos = $request->validated();
 return redirect()->route('evidencias.show', $id)
 ->with('mensaje', 'Evidencia «' . $request->descripcion . '» actualizada.');
 }
-
-
 }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tarea extends Model
 {
@@ -22,5 +23,10 @@ class Tarea extends Model
             'fecha_cierre' => 'datetime',
             'activo' => 'boolean',
         ];
+    }
+
+    public function evidencias(): HasMany
+    {
+        return $this->hasMany(Evidencia::class);
     }
 }
