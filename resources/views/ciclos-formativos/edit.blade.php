@@ -23,7 +23,7 @@
 
         <div>
             <label for="codigo_familia" class="mb-1 block text-sm font-medium text-gray-900">Código de familia</label>
-            <input id="codigo_familia" name="codigo_familia" type="text" value="{{ $familia['codigo'] }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+            <input id="codigo_familia" name="codigo_familia" type="text" value="{{ $ciclo->familia->codigo}}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
         </div>
 
         <div>

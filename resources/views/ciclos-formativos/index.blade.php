@@ -37,6 +37,11 @@
                                 <dt class="text-sm font-medium text-body">Código:</dt>
                                 <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo['codigo'] }}</dd>
                             </div>
+
+                            <div class="col-span-full flex items-center gap-2">
+                                <dt class="text-sm font-medium text-body">Familia:</dt>
+                                <dd class="inline-flex whitespace-nowrap items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-medium lowercase text-gray-800 ring-1 ring-inset ring-gray-500/10"> {{ $ciclo->familia->nombre ?? 'Sin familia' }}</dd>
+                            </div>
                         </dl>
                     </a>
                 </li>

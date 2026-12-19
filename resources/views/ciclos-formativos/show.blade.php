@@ -12,7 +12,7 @@
                         <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
                             <div class="flex items-center gap-2">
                                 <dt class="text-sm font-medium text-body">Código de familia:</dt>
-                                <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $familia['codigo'] }}</dd>
+                                <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo->familia->codigo ?? 'Sin código' }}</dd>
                             </div>
 
                             <div class="flex items-center gap-2">
@@ -26,15 +26,35 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <dt class="text-sm font-medium text-body">Código:</dt>
-                            <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo['codigo'] }}</dd>
-                        </div>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-4"> 
+                            <div class="flex items-center gap-2">
+                                <dt class="text-sm font-medium text-body">Código:</dt>
+                                <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo['codigo'] }}</dd>
+                            </div>
 
+                            <div class="flex items-center gap-2">
+                                <dt class="text-sm font-medium text-body">Nombre de la familia:</dt>
+                                <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo->familia->nombre}}</dd>
+                            </div>                               
+                        </div>
+                     
                         <div>
                             <dt class="text-sm font-medium text-body">Descripción:</dt>
                             <dd class="mt-1 whitespace-pre-line text-body">{{ $ciclo['descripcion'] }}</dd>
                         </div>
+
+                        <div>
+                            <dt class="mb-2 text-sm font-medium text-body">Módulos del ciclo:</dt>
+                            <ul class="flex flex-col gap-2 text-sm text-gray-600">
+                                @foreach ($ciclo->modulos as $modulo)
+                                    <li class="flex items-start gap-3">
+                                        <i class="bi bi-journal-text shrink-0 text-gray-900" aria-hidden="true"></i>
+                                        <p>{{ $modulo->nombre }}</p>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+
                     </dl>
                     <div class="mt-6 flex flex-wrap gap-3 ">
                         <a href="{{ route('ciclos-formativos.index') }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">

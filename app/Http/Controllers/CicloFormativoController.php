@@ -10,27 +10,25 @@ use App\Models\FamiliaProfesional;
 class CicloFormativoController extends Controller
 {
     public function index(Request $request){
-        $ciclos= CicloFormativo::all();
+        $ciclos= CicloFormativo::with('familia')->get();
         if ($request->has('grado')) {
             $grado = $request->input('grado');
-            $ciclos = CicloFormativo::where('grado', $grado)->get();
+            $ciclos = CicloFormativo::with('familia')->where('grado', $grado)->get();
             $Cantidad = $ciclos->count();
         }
         
         return view('ciclos-formativos.index', ['ciclos' => $ciclos, 'Cantidad' => $Cantidad ?? $ciclos->count()]);
     }
     public function show($id){
-        $ciclo = CicloFormativo::findorFail($id);
-        $familia = FamiliaProfesional::find($ciclo->familia_profesional_id); 
-        return view('ciclos-formativos.show', ['ciclo' => $ciclo, 'id' => $id, 'familia' => $familia]);
+        $ciclo = CicloFormativo::with(['familia', 'modulos'])->findOrFail($id);
+        return view('ciclos-formativos.show', ['ciclo' => $ciclo, 'id' => $id]);
     }
     public function create(){
         return view('ciclos-formativos.create');
     }
     public function edit($id){
-        $ciclo = CicloFormativo::findorFail($id);
-        $familia = FamiliaProfesional::find($ciclo->familia_profesional_id);
-        return view('ciclos-formativos.edit', ['id' => $id, 'ciclo' => $ciclo, 'familia' => $familia]);
+        $ciclo = CicloFormativo::with('familia')->findOrFail($id);
+        return view('ciclos-formativos.edit', ['id' => $id, 'ciclo' => $ciclo]);
     }
     public function store(CicloFormativoRequest $request){
         $nombre = $request->input('nombre');
