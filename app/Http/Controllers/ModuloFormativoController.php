@@ -13,28 +13,22 @@ class ModuloFormativoController extends Controller
 {
     public function index(): View
     {
-        $modulosFormativos = ModuloFormativo::all();
+        $modulosFormativos = ModuloFormativo::with('ciclo')->get();
         if (request()->has('curso')) {
             $curso = request()->input('curso');
-            $modulosFormativos = ModuloFormativo::where('curso_escolar', $curso)->get();
+            $modulosFormativos = ModuloFormativo::with('ciclo')->where('curso_escolar', $curso)->get();
         }
-        $modulosFormativos->each(function ($moduloFormativo) {
-            $cicloFormativo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id);
-            $moduloFormativo->codigo_ciclo = $cicloFormativo ? $cicloFormativo->codigo : null;
-            $moduloFormativo->horas_totales = $moduloFormativo->horas_totales;
-        });
-
+        
         return view('modulos-formativos.index', ['modulosFormativos' => $modulosFormativos]);
     }
 
     public function show(int $id): View
     {
-        $moduloFormativo = ModuloFormativo::findOrFail($id);
-        $cicloCodigo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
+        $moduloFormativo = ModuloFormativo::with(['ciclo', 'docente'])->findOrFail($id);
+        // $cicloCodigo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
         return view('modulos-formativos.show', [
             'moduloFormativo' => $moduloFormativo,
-            'id' => $id,
-            'cicloCodigo' => $cicloCodigo,  
+            'id' => $id, 
         ]);
     }
 
@@ -52,18 +46,17 @@ class ModuloFormativoController extends Controller
 
     public function edit(int $id): View
     {
-        $moduloFormativo = ModuloFormativo::findOrFail($id);
-        $cicloCodigo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
+        $moduloFormativo = ModuloFormativo::with(['ciclo', 'docente'])->findOrFail($id);
+        // $cicloCodigo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
         return view('modulos-formativos.edit', [
             'moduloFormativo' => $moduloFormativo,
             'id' => $id,
-            'cicloCodigo' => $cicloCodigo,
         ]);
     }
 
     public function update(ModuloFormativoRequest $request, int $id): RedirectResponse
     {
-        $moduloFormativo = ModuloFormativo::findOrFail($id);
+        $moduloFormativo = ModuloFormativo::with(['ciclo', 'docente'])->findOrFail($id);
         $datos = $request->validated();
         
         return redirect()->route('modulos-formativos.show', ['id' => $id])->with('mensaje', "Módulo formativo «{$datos['nombre']}» actualizado.");
