@@ -18,7 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/perfil/{id?}', PerfilController::class)->name('perfil')->whereNumber('id');
+Route::get('/perfil/{id?}', PerfilController::class)->name('perfil')->where('id', '[0-9]+');
 
 Route::get('/acerca', function () {
     return [
