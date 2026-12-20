@@ -15,6 +15,7 @@
 <h2 class="mt-2 text-lg font-medium text-gray-900">
 {{ $evidencia['descripcion'] }}
 </h2>
+<p>{{ $evidencia->estudiante?->name }}</p>
 </div>
 
 <div>

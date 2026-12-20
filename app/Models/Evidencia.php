@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Evidencia extends Model
 {
@@ -15,4 +16,14 @@ class Evidencia extends Model
         'descripcion',
         'estado_validacion',
     ];
+
+    public function estudiante(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'estudiante_id');
+    }
+
+    public function tarea(): BelongsTo
+    {
+        return $this->belongsTo(Tarea::class);
+    }
 }
