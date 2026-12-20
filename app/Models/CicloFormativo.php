@@ -16,5 +16,12 @@ class CicloFormativo extends Model
         'grado',
         'descripcion',
     ];
+    
+    public function familia(){
+        return $this->belongsTo(FamiliaProfesional::class, 'familia_profesional_id');
+    }
+    public function modulos(){
+        return $this->hasMany(ModuloFormativo::class, 'ciclo_formativo_id');
+    }
 
 }
