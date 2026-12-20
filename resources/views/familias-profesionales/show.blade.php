@@ -12,6 +12,18 @@
             {{ $familia['descripcion'] }}
         </p>
 
+        <h2 class="text-xl font-bold mb-3" style="color: #000000;">
+            Ciclos formativos
+        </h2>
+
+        <ul class="list-disc pl-5 mb-8 space-y-1" style="color: #374151;">
+            @forelse ($familia->ciclos as $ciclo)
+                <li>{{ $ciclo->codigo }} - {{ $ciclo->nombre }}</li>
+            @empty
+                <li>Esta familia no tiene ciclos.</li>
+            @endforelse
+        </ul>
+
         <div class="flex gap-4">
             @auth
                 <a href="{{ route('familias-profesionales.edit', $id) }}" class="font-semibold px-4 py-2 rounded"
