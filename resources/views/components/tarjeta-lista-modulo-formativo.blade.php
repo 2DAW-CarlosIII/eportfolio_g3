@@ -19,7 +19,7 @@
                 <div class="flex items-center gap-2">
                     <dt class="text-sm font-medium text-gray-500"><strong>Código Ciclo Formativo</strong></dt>
                     <dd class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 ring-1 ring-inset ring-blue-600/20">
-                        {{ $moduloFormativo->codigo_ciclo }}
+                        {{ $moduloFormativo->ciclo->codigo }}
                     </dd>
                 </div>
             </dl>

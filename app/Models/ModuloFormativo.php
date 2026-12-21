@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\CicloFormativo;
+use App\Models\User;
 
 class ModuloFormativo extends Model
 {
@@ -28,5 +31,15 @@ class ModuloFormativo extends Model
             'modulo_formativo_id',
             'estudiante_id'
         )->withTimestamps();
+    }
+
+    public function ciclo(): BelongsTo
+    {
+        return $this->belongsTo(CicloFormativo::class, 'ciclo_formativo_id');
+    }
+    
+    public function docente(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'docente_id');
     }
 }
