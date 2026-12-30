@@ -14,12 +14,12 @@ class ModuloFormativo extends Model
 
     protected $fillable = [
         'ciclo_formativo_id',
-        'codigo_ciclo',
         'nombre',
         'codigo',
         'horas_totales',
         'curso_escolar',
         'centro',
+        'docente_id',
         'descripcion',
     ];
 
